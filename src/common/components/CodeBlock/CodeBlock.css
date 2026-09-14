@@ -1,0 +1,40 @@
+.code-block {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.code-block__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  font: 0.8rem var(--mono);
+}
+
+.code-block__toolbar button {
+  padding: 7px 12px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--background);
+  cursor: pointer;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font: 0.85rem/1.8 var(--mono);
+  tab-size: 2;
+}
+
+.code-block pre::-webkit-scrollbar {
+  display: none;
+}
+
+.code-block__status:not(:empty) {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}

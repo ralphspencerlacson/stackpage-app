@@ -1,0 +1,27 @@
+.technology-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid #45473e;
+  border-radius: 8px;
+  background: #242620;
+}
+
+.technology-icon img {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.technology-icon--rust,
+.technology-icon--php {
+  background: #f1efe8;
+  border-color: #d3d0c5;
+}
+
+.technology-icon--react {
+  background: #132a33;
+  border-color: #2d515f;
+}
