@@ -14,11 +14,17 @@
 }
 
 .code-block__toolbar button {
+  flex-shrink: 0;
   padding: 7px 12px;
   color: var(--text);
   border: 1px solid var(--border);
   background: var(--background);
   cursor: pointer;
+}
+
+.code-block__toolbar span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .code-block pre {

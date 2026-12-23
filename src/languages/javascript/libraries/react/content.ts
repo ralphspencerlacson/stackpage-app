@@ -1,6 +1,6 @@
 import type { CheatsheetEntry } from '../../../../common/types/language'
 
-export type ReactEntry = Required<CheatsheetEntry>
+export type ReactEntry = Required<Omit<CheatsheetEntry, 'files' | 'codeFile'>>
 
 export function content(entry: Omit<ReactEntry, 'playground'>): ReactEntry {
   return {
@@ -13,3 +13,4 @@ export function content(entry: Omit<ReactEntry, 'playground'>): ReactEntry {
     },
   }
 }
+

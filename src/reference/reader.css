@@ -1,0 +1,36 @@
+.reference-links, .reader-tools, .shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+}
+.reference-links a, .reader-tools button, .file-browser button, .shelf summary {
+  font: 600 .82rem var(--mono);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 11px 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.reference-links a:hover, .reader-tools button:hover, .reader-tools button[aria-pressed=true],
+.file-browser button[aria-pressed=true], .shelf summary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.bookmark { margin-left: auto }
+.shelf a, .related a { display:block; padding: 8px; color:var(--accent); font-size:.9rem }
+.shelf:empty { display:none }
+.file-browser { display:grid; grid-template-columns: minmax(130px, 25%) minmax(0,1fr); margin-bottom: 20px }
+.file-browser button { display:block; width:100%; font-size:.75rem; text-align:left; overflow-wrap:anywhere }
+.file-browser .code-block { margin:0 }
+.request { white-space:pre-wrap; padding:16px; border-left:2px solid var(--accent); background:var(--background) }
+.home-search { max-width: 760px; margin-top: 24px }
+.home-search .search-results a { color: var(--accent) }
+.intro:has(.home-search) { padding: 48px 0 20px }
+@media (max-width: 900px) { .file-browser {grid-template-columns:minmax(0,1fr)} }
+@media (max-height: 520px) and (min-width:801px) {
+  .feature-sidebar { display:block; overflow-y:auto }
+  .feature-sidebar nav { overflow:visible }
+}

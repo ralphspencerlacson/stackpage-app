@@ -353,9 +353,61 @@ for (const { language, parent, count: expectedCount, topics, domains } of langua
   }
 }
 
+for (const { parent, name, count, topics } of [
+  { parent: 'php', name: 'laravel', count: 29, topics: ['API Setup', 'Routing', 'Controllers', 'Requests', 'Validation', 'API Resources', 'Pagination', 'Authentication', 'Authorization', 'Middleware', 'Rate Limiting', 'Migrations', 'Eloquent Models', 'Relationships', 'Transactions', 'File Uploads', 'Caching', 'Queues', 'Error Handling', 'Testing'] },
+  { parent: 'dart', name: 'flutter', count: 27, topics: ['Widgets', 'Layout', 'Responsive Layout', 'Theming', 'Lists', 'Forms', 'Dialogs', 'Animations', 'State', 'Shared State', 'Lifecycle', 'Navigation', 'Models', 'HTTP Requests', 'API Errors', 'Authentication', 'Pagination', 'Async Data', 'Local Storage', 'Testing'] },
+]) {
+  const slug = `${parent}/${name}`
+  try {
+    const guide = loadModule(path.join(sourceRoot, 'languages', parent, 'libraries', name, 'index.ts'))[name]
+    if (guide.slug !== slug || guide.parentSlug !== parent || guide.codeLanguage !== parent) fail(slug, 'invalid framework route, parent, or highlighting language')
+    if (JSON.stringify(guide.topics) !== JSON.stringify(topics)) fail(slug, 'unexpected framework topic order')
+    if (guide.entries.length !== count) fail(slug, `expected ${count} framework lessons`)
+    if (JSON.stringify([...new Set(guide.entries.map(entry => entry.topic))]) !== JSON.stringify(topics)) fail(slug, 'entry topics do not match navigation')
+    const grouped = new Set()
+    for (const group of guide.topicGroups ?? []) {
+      for (const topic of group.topics) {
+        if (!guide.topics.includes(topic) || grouped.has(topic)) fail(slug, `invalid or duplicate grouped topic ${topic}`)
+        grouped.add(topic)
+      }
+    }
+    for (const entry of guide.entries) {
+      const label = `${slug}/${entry.id}`
+      for (const field of stringFields) if (!nonempty(entry[field])) fail(label, `missing ${field}`)
+      if (!entry.id.startsWith(`${name}-`) || ids.has(entry.id)) fail(label, 'invalid or duplicate entry ID')
+      ids.add(entry.id)
+      if (!Array.isArray(entry.keywords) || !entry.keywords.length || !entry.keywords.every(nonempty)) fail(label, 'missing search keywords')
+      if (entry.playground) fail(label, 'framework examples cannot run in Sandpack')
+      if (entry.files && (!record(entry.files) || !nonempty(entry.codeFile))) fail(label, 'multi-file examples must label their primary file')
+      const exampleFiles = { [entry.codeFile ?? `example.${parent}`]: entry.code, ...(entry.files ?? {}) }
+      if (entry.codeFile && Object.hasOwn(entry.files ?? {}, entry.codeFile)) fail(label, 'duplicate primary example file')
+      for (const [filename, code] of Object.entries(exampleFiles)) {
+        if (!nonempty(code) || !filename.endsWith(`.${parent}`) || filename.startsWith('/') || filename.split('/').includes('..')) fail(label, `invalid example file ${filename}`)
+      }
+      const source = new URL(entry.source)
+      const domains = name === 'laravel' ? ['laravel.com'] : ['docs.flutter.dev', 'api.flutter.dev']
+      if (source.protocol !== 'https:' || !domains.includes(source.hostname)) fail(label, 'expected an official documentation link')
+      if (name === 'flutter' && (!entry.code.includes("import 'package:flutter/material.dart';") || !entry.code.includes('void main()'))) fail(label, 'Flutter examples must include imports and an entry point')
+      if (name === 'laravel') {
+        for (const [filename, code] of Object.entries(exampleFiles)) {
+          if (/blade|routes\/web\.php|Route::view|@csrf|Route::web\(/i.test(code)) fail(label, 'Laravel code must contain API examples only')
+          const syntax = spawnSync('php', ['-l'], { input: code, encoding: 'utf8', timeout: 10000 })
+          if (syntax.error?.code !== 'ENOENT' && (syntax.error || syntax.status !== 0)) fail(label, `${filename}: PHP syntax check failed: ${syntax.error?.message ?? syntax.stdout + syntax.stderr}`)
+        }
+      }
+    }
+    totalEntries += guide.entries.length
+    console.log(`${slug}: ${guide.entries.length} framework lessons; metadata, routing, search fields, grouping, and source domains passed (framework runtimes not executed)`)
+  } catch (error) {
+    fail(slug, error instanceof Error ? error.message : String(error))
+  }
+}
+
 if (failures.length) {
   console.error(`\nContent verification failed (${failures.length} diagnostics):\n${failures.map(message => `- ${message}`).join('\n')}`)
   process.exitCode = 1
 } else {
-  console.log(`Content verification passed: ${totalEntries} entries across 4 base guides and 2 React guides; ordered topics, metadata, globally unique IDs, playground parity, native standalone structure, ${totalExecuted} base outputs matched, ${totalRendered} initial SSR renders, and ${totalReactChecked} independent strict TSX checks plus base TypeScript checks. Runtime skips: ${skippedRuntimes.join(', ') || 'none'}. SSR is not interaction testing: browser events, effects, timers, refs, and hydration are not exercised; UI output descriptions are not compared. Documentation URLs checked structurally only; no links fetched. Any temporary runtime files removed.`)
+  console.log(`Content verification passed: ${totalEntries} entries across 4 base guides, 2 React guides, and 2 framework guides; ordered topics, metadata, globally unique IDs, playground parity, native standalone structure, ${totalExecuted} base outputs matched, ${totalRendered} initial SSR renders, and ${totalReactChecked} independent strict TSX checks plus base TypeScript checks. Runtime skips: ${skippedRuntimes.join(', ') || 'none'}. SSR is not interaction testing: browser events, effects, timers, refs, and hydration are not exercised; UI output descriptions are not compared. Documentation URLs checked structurally only; no links fetched. Any temporary runtime files removed.`)
 }
+
+

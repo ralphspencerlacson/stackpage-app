@@ -1,6 +1,6 @@
 import type { CheatsheetEntry } from '../../common/types/language'
 
-export type TypeScriptEntry = Required<CheatsheetEntry>
+export type TypeScriptEntry = Required<Omit<CheatsheetEntry, 'files' | 'codeFile'>>
 
 type Example = Omit<TypeScriptEntry, 'topic' | 'context' | 'compatibility' | 'playground'>
 
@@ -13,3 +13,4 @@ export function defineEntries(topic: string, examples: Example[]): TypeScriptEnt
     playground: { files: { '/index.ts': example.code }, activeFile: '/index.ts' },
   }))
 }
+

@@ -1,6 +1,6 @@
 import type { CheatsheetEntry } from '../../../../common/types/language'
 
-export type ReactEntry = Required<CheatsheetEntry>
+export type ReactEntry = Required<Omit<CheatsheetEntry, 'files' | 'codeFile'>>
 type Example = Omit<ReactEntry, 'topic' | 'context' | 'compatibility' | 'playground'>
 
 export function defineEntries(topic: string, examples: Example[]): ReactEntry[] {
@@ -17,3 +17,4 @@ export function defineEntries(topic: string, examples: Example[]): ReactEntry[] 
     },
   }))
 }
+

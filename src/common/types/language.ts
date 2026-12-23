@@ -4,6 +4,8 @@ export type CheatsheetEntry = {
   topic: string
   explanation: string
   code: string
+  codeFile?: string
+  files?: Record<string, string>
   context?: string
   output?: string
   pitfall?: string
@@ -29,6 +31,6 @@ export type Language = {
   topics: string[]
   entries: CheatsheetEntry[]
   parentSlug?: string
-  codeLanguage?: 'jsx' | 'tsx'
+  codeLanguage?: 'jsx' | 'tsx' | 'php' | 'dart'
   topicGroups?: { title: string; topics: string[] }[]
 }

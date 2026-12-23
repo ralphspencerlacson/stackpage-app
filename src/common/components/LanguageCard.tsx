@@ -55,11 +55,11 @@ function LanguageCard({ language, available, libraries, highlightedFeature, onHo
         Browse cheatsheet <ArrowIcon />
       </a> : <p className="language-card__coming-soon">Cheatsheet coming soon</p>}
       {libraries.length > 0 && <section className="language-card__libraries" aria-label={`${language.name} libraries`}>
-        <h3>Libraries</h3>
+        <h3>Libraries &amp; frameworks</h3>
         {libraries.map((library) => (
-          <a key={library.slug} href={`#${library.slug}`} aria-label={`Browse ${library.name} cheatsheet`}>
+          <a key={library.slug} href={`#${library.slug}`} style={{ '--library-accent': library.accent } as React.CSSProperties} aria-label={`Browse ${library.name} cheatsheet`}>
             <TechnologyIcon slug={library.slug} />
-            <span><strong>React</strong><small>{library.codeLanguage?.toUpperCase()} examples</small></span>
+            <span><strong>{library.name.replace(/ \(.*\)$/, '')}</strong><small>{library.codeLanguage?.toUpperCase()} examples</small></span>
             <ArrowIcon />
           </a>
         ))}

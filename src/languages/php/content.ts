@@ -1,6 +1,6 @@
 import type { CheatsheetEntry } from '../../common/types/language'
 
-export type PhpEntry = Required<Omit<CheatsheetEntry, 'playground'>>
+export type PhpEntry = Required<Omit<CheatsheetEntry, 'playground' | 'files' | 'codeFile'>>
 
 type Example = Omit<PhpEntry, 'topic' | 'context' | 'compatibility'>
 
@@ -12,3 +12,4 @@ export function defineEntries(topic: string, examples: Example[]): PhpEntry[] {
     compatibility: 'PHP 8.2+ CLI. Each sample enables strict_types; this checks scalar type declarations, not operators or general variable assignments. PHP is not supported by the Sandpack playground.',
   }))
 }
+

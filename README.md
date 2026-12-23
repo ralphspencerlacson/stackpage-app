@@ -1,27 +1,29 @@
 # Stackpage
 
-Detailed, example-first JavaScript, TypeScript, PHP, and Dart cheatsheets. Each active guide covers nine everyday features: Variables, Data Types, Operators, Conditionals, Loops, Functions, Strings, Arrays/Lists, and Objects/Classes and Objects. Labels follow each language: Dart uses Lists; PHP and Dart use Classes and Objects.
+The searchable catalog has 473 entries across 12 sections. JavaScript has 52, TypeScript 49, PHP and Dart 47 each, both React variants 27 each, Laravel 69 and Flutter 60. The reference sections add 21 full-stack walkthroughs, 21 comparisons, 16 troubleshooting entries and 37 commands. Rust remains a preview.
 
-There are 183 examples: 48 JavaScript, 45 TypeScript, 45 PHP, and 45 Dart. Each feature includes a quick-reference table and nested concept navigation. Each concept has an independently runnable snippet, expected output, expandable explanation, common mistakes, an exercise, compatibility notes, and official documentation links.
+Open Full Stack to follow the same Laravel API from Flutter and React. Begin with the authenticated TaskController example and the Sanctum token guide. Individual client fragments assume the variables described in each lesson. The notes pagination walkthrough uses a separate demo endpoint. PHP and Dart examples run in their project environments.
 
-Rust remains a homepage preview only. Existing advanced JS/TS lessons are retained in feature folders but not registered in the active guides.
+Use Ctrl+K or Cmd+K to search. Saved lessons and the ten most recently viewed lessons appear on the home page and are stored locally in the current browser. The reader offers syntax when a separate snippet is available, a full example, and practical notes or a file browser for multi-file lessons.
 
-React adds 48 library lessons: 24 JSX examples under JavaScript and 24 TSX examples under TypeScript. Each library covers Components, JSX, Props, Events, State, Conditional Rendering, Rendering Lists, Forms, Effects, Refs, Sharing State, and Custom Hooks. There are 231 examples across the six active guides.
-
-Content is locally authored educational material, not an official documentation mirror or automatically synchronized feed. Reference links point to official documentation; not every linked page has been checked live. SVG artwork uses the project-provided files under `src/assets/icons/`.
+The original content verifier covers the 287 core lessons. The guide render checks also load the expanded catalog from `src/reference/expand.ts`, check entry IDs and references, and render sample pages. Neither check boots a Laravel server or compiles Flutter projects.
 
 ## Browsing
 
+Detailed framework lessons can include multiple labelled files with independent copy controls. Laravel Routing covers explicit HTTP verbs, `apiResource`, groups, and `match`/`any`; Controllers includes a complete owner-scoped tasks API with model, resource, migration, and Store/Update Form Request classes. Flutter includes matching typed API services, CRUD screens, class-based form submission and state, and mocked HTTP/widget tests. Save each displayed block to its labelled path; alternative lessons that reuse filenames are intended to be run separately. The tasks examples use `/api/v1/tasks` and require Sanctum authentication.
+
 - Click a homepage feature, use the desktop sidebar, or choose a feature from the mobile selector.
 - Selecting a nested concept shows only that lesson. Quick reference shows only the feature summary. Mobile has separate feature and concept selectors.
-- Open Libraries > React on the JavaScript or TypeScript card, or use the sidebar guide selector. React stays separate from language fundamentals.
-- React's State, Effects, Refs, and Custom Hooks pages are nested under a collapsible Hooks parent. Forms remains a separate UI topic. Mobile groups these options under Hooks as well.
-- Search all six language and library guides by title, keywords, explanations, and snippets. Exact title matches rank first.
+- Open Libraries & frameworks on a language card, or use the sidebar guide selector: React under JavaScript/TypeScript, Laravel under PHP, and Flutter under Dart.
+- Parent navigation groups remain expanded. On desktop, the sidebar header stays fixed while its topic list and the content panel scroll independently with hidden scrollbars.
+- Search all 12 sections by title, keywords, explanations, and snippets. Exact title matches rank first.
 - Feature and entry links are bookmarkable, for example `#javascript/variables/javascript-variables-let`.
 - React routes include the library, for example `#javascript/react/state` and `#typescript/react/props`. Entry IDs append a fourth segment.
+- Framework routes follow the same pattern: `#php/laravel/routing` and `#dart/flutter/widgets`.
 - Browser back/forward navigation is supported. Renamed combined basics links resolve to their primary replacement feature; unavailable advanced links display an explanation rather than an unfinished lesson.
 - Hover or keyboard-focus homepage tags to highlight shared concepts across languages.
 - Read-only code uses Prism highlighting and accessible copy feedback. Clipboard access may require HTTPS or localhost.
+- Run `npm run test:guides` to verify server rendering of multi-file lessons and their quick-reference links. This checks rendered markup, not browser interactions or framework execution.
 
 ## Playgrounds
 
@@ -93,3 +95,4 @@ Missing native runtimes are explicitly reported as skipped; use `npm run test:co
 React validation checks metadata, file parity, dependency pins, all 48 initial server renders, and 24 independent strict TSX checks. SSR does not exercise effects or interactions. Local installed React 19.3.0 differs from the playground pin and is reported explicitly. Edge browser checks have separately verified both React State and Forms previews on the pinned runtime, including edit/run/reset, navigation, and mobile layouts.
 
 When intentionally expanding the feature scope, update the expected topic list in the validator. Documentation URLs are structurally validated, not checked live. Browser verification has covered Edge desktop and a 390px viewport, including direct links, history, search, and JS/TS playground run/edit/reset; this is not a cross-browser test suite.
+

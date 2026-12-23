@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
 import Cheatsheet from './common/components/Cheatsheet'
 import LanguageCard from './common/components/LanguageCard'
-import { dart, javascript, php, rust, typescript } from './languages'
-import { react as reactJavaScript } from './languages/javascript/libraries/react'
-import { react as reactTypeScript } from './languages/typescript/libraries/react'
+import { rust } from './languages'
+import { guides, languages, libraries, references } from './reference/expand'
+import Search from './reference/Search'
+import { Shelf } from './reference/Reader'
+import { topicSlug } from './common/types/topic'
 import './App.css'
 
-const languages = [javascript, typescript, php, dart]
-const catalog = [javascript, typescript, php, dart, rust]
-const libraries = [reactJavaScript, reactTypeScript]
-const guides = [...languages, ...libraries]
+const catalog = [...languages, rust]
 
 function App() {
   const [hoveredFeature, setHoveredFeature] = useState<string | null>(null)
@@ -31,8 +30,10 @@ function App() {
   const nativeFeatures: Record<string, string> = slug === 'dart'
     ? { arrays: 'lists', objects: 'classes-and-objects', 'arrays-and-objects': 'lists' }
     : slug === 'php' ? { objects: 'classes-and-objects' } : {}
-  const feature = nativeFeatures[requestedFeature] ?? nativeFeatures[legacyFeatures[requestedFeature]] ?? legacyFeatures[requestedFeature] ?? requestedFeature
-  const language = guides.find((language) => language.slug === slug)
+  const language = guides.find(item => item.slug === slug)
+  const feature = language?.topics.some(topic => topicSlug(topic) === requestedFeature)
+    ? requestedFeature
+    : nativeFeatures[requestedFeature] ?? nativeFeatures[legacyFeatures[requestedFeature]] ?? legacyFeatures[requestedFeature] ?? requestedFeature
 
   useEffect(() => {
     function handleHashChange() {
@@ -75,6 +76,10 @@ function App() {
               More guides added as I learn.
             </p>
             <p className="feature-hint">Hover or focus a feature to highlight matching concepts across languages.</p>
+            <div className="home-search"><Search languages={guides} /></div>
+            <nav className="reference-links" aria-label="Developer references">{references.map(item =>
+              <a key={item.slug} href={'#' + item.slug}>{item.name} →</a>)}</nav>
+            <Shelf guides={guides} />
           </section>
 
           <section className="language-grid" aria-label="Programming languages">
